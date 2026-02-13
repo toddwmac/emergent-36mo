@@ -8,19 +8,25 @@ const FutureSection = () => {
       icon: TrendingUp,
       title: "MMLU-Pro hitting 90%+",
       description: "By early 2026, frontier models are projected to reach 90% on MMLU-Pro — the harder variant of the benchmark that was supposed to stay out of reach for years.",
-      color: "#6366F1"
+      color: "#6366F1",
+      sourceUrl: "https://pricepertoken.com/leaderboards/benchmark/mmlu-pro",
+      sourceLabel: "MMLU-Pro Leaderboard"
     },
     {
       icon: Layers,
       title: "Cost approaching zero",
       description: "At the current 10x annual decline, GPT-4-class inference will cost fractions of a penny per conversation by 2027. AI becomes a utility — like electricity.",
-      color: "#00FF94"
+      color: "#00FF94",
+      sourceUrl: "https://epoch.ai/data-insights/llm-inference-price-trends",
+      sourceLabel: "Epoch AI — Inference Price Trends"
     },
     {
       icon: Eye,
       title: "Multimodal everything",
       description: "Image generation went from 3 minutes to 5 seconds. GUI understanding went from 10% to 24%. The next frontier is AI that sees, hears, and acts — simultaneously.",
-      color: "#A855F7"
+      color: "#A855F7",
+      sourceUrl: "https://arxiv.org/html/2602.09007v1",
+      sourceLabel: "GEBench — Image-as-GUI Benchmark"
     },
   ];
 
@@ -76,6 +82,18 @@ const FutureSection = () => {
                 </div>
                 <h3 className="text-lg font-heading font-bold text-[#E2E8F0] mb-3">{proj.title}</h3>
                 <p className="text-sm text-[#94A3B8] font-body leading-relaxed">{proj.description}</p>
+                {proj.sourceUrl && (
+                  <a
+                    href={proj.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-block text-xs font-mono underline decoration-current/30 hover:decoration-current/80"
+                    style={{ color: proj.color }}
+                    data-testid={`projection-source-${projections.indexOf(proj)}`}
+                  >
+                    {proj.sourceLabel || "Source"}
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}
@@ -97,7 +115,9 @@ const FutureSection = () => {
             <span className="text-[#00FF94]">It's whether you'll be ready when it does.</span>
           </h3>
           <p className="text-base text-[#94A3B8] font-body leading-relaxed">
-            This story was built with real data from Stanford HAI, Epoch AI, and industry benchmarks.
+            This story was built with real data from{" "}
+            <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener noreferrer" className="text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-stanford-hai">Stanford HAI</a>,{" "}
+            <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-epoch-closing">Epoch AI</a>, and industry benchmarks.
             The numbers are staggering not because we cherry-picked them — but because the growth itself is staggering.
           </p>
         </motion.div>
@@ -114,16 +134,26 @@ const FutureSection = () => {
           <p className="text-xs font-mono text-[#475569] uppercase tracking-widest mb-4">Data Sources</p>
           <div className="flex flex-wrap gap-3">
             {[
-              "Stanford HAI AI Index 2025",
-              "Epoch AI",
-              "SWE-bench",
-              "MMLU Leaderboard",
-              "Artificial Analysis",
-              "Introl.com"
+              { label: "Stanford HAI AI Index 2025", url: "https://hai.stanford.edu/ai-index/2025-ai-index-report" },
+              { label: "Epoch AI", url: "https://epoch.ai/data-insights/llm-inference-price-trends" },
+              { label: "SWE-bench", url: "https://www.swebench.com" },
+              { label: "MMLU Leaderboard", url: "https://llm-stats.com/benchmarks/mmlu" },
+              { label: "MMLU-Pro Leaderboard", url: "https://pricepertoken.com/leaderboards/benchmark/mmlu-pro" },
+              { label: "Artificial Analysis", url: "https://artificialanalysis.ai" },
+              { label: "Introl.com", url: "https://introl.com/blog/inference-unit-economics-true-cost-per-million-tokens-guide" },
+              { label: "GEBench (arXiv)", url: "https://arxiv.org/html/2602.09007v1" },
+              { label: "Procyon AI Benchmark", url: "https://benchmarks.ul.com/procyon/ai-image-generation-benchmark" },
             ].map(src => (
-              <span key={src} className="px-3 py-1.5 rounded-full border border-white/5 text-xs text-[#475569] font-mono">
-                {src}
-              </span>
+              <a
+                key={src.label}
+                href={src.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-full border border-white/5 text-xs text-[#475569] font-mono hover:border-[#00FF94]/30 hover:text-[#94A3B8] transition-colors duration-300"
+                data-testid={`source-link-${src.label.toLowerCase().replace(/\s/g, '-')}`}
+              >
+                {src.label}
+              </a>
             ))}
           </div>
         </motion.div>

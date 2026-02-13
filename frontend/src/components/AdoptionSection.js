@@ -43,7 +43,7 @@ const AdoptionSection = ({ data }) => {
           <p className="mt-8 text-base sm:text-lg text-[#94A3B8] max-w-2xl leading-relaxed font-body">
             It took the telephone <span className="text-[#F59E0B] font-semibold">75 years</span> to reach 100 million users.
             Netflix needed <span className="text-[#EF4444] font-semibold">10 years</span>.
-            ChatGPT did it in <span className="text-[#00FF94] font-semibold">2 months</span>.
+            ChatGPT did it in <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener noreferrer" className="text-[#00FF94] font-semibold underline decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" data-testid="link-chatgpt-adoption">2 months</a>.
             Then it doubled. And doubled again.
           </p>
         </motion.div>
@@ -59,7 +59,7 @@ const AdoptionSection = ({ data }) => {
         >
           <div className="flex items-center gap-3 mb-8">
             <Zap size={20} strokeWidth={1.5} className="text-[#00FF94]" />
-            <h3 className="text-lg font-heading font-bold text-[#E2E8F0]">Months to 100 Million Users</h3>
+            <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener noreferrer" className="text-lg font-heading font-bold text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-adoption-chart-title">Months to 100 Million Users</a>
           </div>
 
           <div className="space-y-5">
