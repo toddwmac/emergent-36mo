@@ -10,6 +10,7 @@ import EfficiencySection from "./components/EfficiencySection";
 import AdoptionSection from "./components/AdoptionSection";
 import ComparisonSection from "./components/ComparisonSection";
 import FutureSection from "./components/FutureSection";
+import ReferencesSection from "./components/ReferencesSection";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -42,6 +43,7 @@ function App() {
           <AdoptionSection data={data} />
           <ComparisonSection data={data} />
           <FutureSection />
+          <ReferencesSection />
         </>
       )}
     </div>
