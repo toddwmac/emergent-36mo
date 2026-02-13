@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { sectionVariants } from "../hooks/useStoryAnimations";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { Cpu, DollarSign, Image, Timer } from "lucide-react";
+import { Cpu, DollarSign, Timer } from "lucide-react";
 import { MetricCard } from "./MetricCard";
+import { SourceLink } from "./SourceLink";
 
 const CustomTooltip = ({ active, payload, label, prefix = "$", suffix = "" }) => {
   if (!active || !payload?.length) return null;
@@ -55,12 +56,13 @@ const EfficiencySection = ({ data }) => {
           </h2>
           <p className="mt-8 text-base sm:text-lg text-[#94A3B8] max-w-2xl leading-relaxed font-body">
             In 2022, reaching 60% accuracy on{" "}
-            <a href="https://llm-stats.com/benchmarks/mmlu" target="_blank" rel="noopener noreferrer" className="text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-mmlu-efficiency">MMLU</a>
+            <SourceLink href="https://llm-stats.com/benchmarks/mmlu" tip="MMLU — Massive Multitask Language Understanding benchmark" className="text-[#E2E8F0] decoration-white/20 hover:decoration-white/60" testId="link-mmlu-efficiency">MMLU</SourceLink>
             {" "}required <span className="text-[#E2E8F0] font-semibold">540 billion parameters</span> (Google's PaLM).
             By mid-2024, models with just <span className="text-[#00FF94] font-semibold">3.8 billion parameters</span> matched it.
-            That's a <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener noreferrer" className="text-[#00FF94] font-bold underline decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" data-testid="link-param-reduction">142x reduction</a> in model size.
-            Simultaneously, the{" "}
-            <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-[#94A3B8] underline decoration-[#94A3B8]/30 hover:decoration-[#94A3B8]/80" data-testid="link-cost-intro">cost of running these models</a>
+            That's a{" "}
+            <SourceLink href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" tip="Stanford HAI AI Index 2025 — Parameter efficiency trends in LLMs" className="text-[#00FF94] font-bold decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" testId="link-param-reduction">142x reduction</SourceLink>
+            {" "}in model size. Simultaneously, the{" "}
+            <SourceLink href="https://epoch.ai/data-insights/llm-inference-price-trends" tip="Epoch AI — Tracking the rapid decline in LLM inference costs" className="text-[#94A3B8] decoration-[#94A3B8]/30 hover:decoration-[#94A3B8]/80" testId="link-cost-intro">cost of running these models</SourceLink>
             {" "}has collapsed.
           </p>
         </motion.div>
@@ -76,7 +78,7 @@ const EfficiencySection = ({ data }) => {
         >
           <h3 className="text-lg font-heading font-bold text-[#E2E8F0] mb-8 flex items-center gap-3">
             <Cpu size={20} strokeWidth={1.5} className="text-[#00FF94]" />
-            <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 hover:decoration-white/60" data-testid="link-param-chart-source">Parameters Needed for 60% MMLU Accuracy</a>
+            <SourceLink href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" tip="Stanford HAI AI Index 2025 — How parameter efficiency has evolved" className="decoration-white/20 hover:decoration-white/60" testId="link-param-chart-source">Parameters Needed for 60% MMLU Accuracy</SourceLink>
           </h3>
           <div className="flex flex-col gap-6">
             {/* 2022 bar */}
@@ -127,8 +129,8 @@ const EfficiencySection = ({ data }) => {
         >
           <div className="flex items-center gap-3 mb-6">
             <DollarSign size={20} strokeWidth={1.5} className="text-[#00FF94]" />
-            <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-lg font-heading font-bold text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-cost-chart">Cost Per Million Tokens</a>
-            <a href="https://introl.com/blog/inference-unit-economics-true-cost-per-million-tokens-guide" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-[#475569] underline decoration-[#475569]/30 hover:decoration-[#475569]/80" data-testid="link-cost-introl">GPT-4 equiv. — Introl</a>
+            <SourceLink href="https://epoch.ai/data-insights/llm-inference-price-trends" tip="Epoch AI — Comprehensive data on LLM inference cost trends" className="text-lg font-heading font-bold text-[#E2E8F0] decoration-white/20 hover:decoration-white/60" testId="link-cost-chart">Cost Per Million Tokens</SourceLink>
+            <SourceLink href="https://introl.com/blog/inference-unit-economics-true-cost-per-million-tokens-guide" tip="Introl — Deep dive into true inference unit economics" className="text-xs font-mono text-[#475569] decoration-[#475569]/30 hover:decoration-[#475569]/80" testId="link-cost-introl">GPT-4 equiv. — Introl</SourceLink>
           </div>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={priceChartData}>
@@ -148,9 +150,9 @@ const EfficiencySection = ({ data }) => {
           <p className="mt-4 text-sm text-[#94A3B8] font-body">
             From <span className="text-[#EF4444] font-mono font-bold">$20.00</span> per million tokens to{" "}
             <span className="text-[#00FF94] font-mono font-bold">$0.20</span> — a{" "}
-            <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-[#00FF94] font-semibold underline decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" data-testid="link-100x-collapse">100x price collapse</a> in just two years. AI inference costs are falling
-            faster than Moore's Law ever predicted for transistors.{" "}
-            <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-[#475569] underline decoration-[#475569]/30 hover:decoration-[#475569]/80 font-mono text-xs" data-testid="link-epoch-source">Source: Epoch AI</a>
+            <SourceLink href="https://epoch.ai/data-insights/llm-inference-price-trends" tip="Epoch AI — Price per token decline: 10x-50x annually" className="text-[#00FF94] font-semibold decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" testId="link-100x-collapse">100x price collapse</SourceLink>
+            {" "}in just two years. AI inference costs are falling faster than Moore's Law ever predicted for transistors.{" "}
+            <SourceLink href="https://epoch.ai/data-insights/llm-inference-price-trends" tip="Epoch AI — Full inference pricing dataset and methodology" className="text-[#475569] decoration-[#475569]/30 hover:decoration-[#475569]/80 font-mono text-xs" testId="link-epoch-source">Source: Epoch AI</SourceLink>
           </p>
         </motion.div>
 
@@ -163,6 +165,7 @@ const EfficiencySection = ({ data }) => {
             sublabel="540B to 3.8B parameters"
             sourceUrl="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance"
             sourceLabel="Stanford HAI"
+            sourceTip="Stanford HAI AI Index 2025 — Parameter efficiency data"
             accentColor="#00FF94"
             icon={Cpu}
             delay={0}
@@ -174,6 +177,7 @@ const EfficiencySection = ({ data }) => {
             sublabel="$20 to $0.20 per 1M tokens"
             sourceUrl="https://epoch.ai/data-insights/llm-inference-price-trends"
             sourceLabel="Epoch AI"
+            sourceTip="Epoch AI — LLM inference price trend data and analysis"
             accentColor="#A855F7"
             icon={DollarSign}
             delay={0.1}
@@ -185,6 +189,7 @@ const EfficiencySection = ({ data }) => {
             sublabel="3 min to 5 sec per image"
             sourceUrl="https://benchmarks.ul.com/procyon/ai-image-generation-benchmark"
             sourceLabel="Procyon AI"
+            sourceTip="Procyon AI Image Generation Benchmark by UL Solutions"
             accentColor="#6366F1"
             icon={Timer}
             delay={0.2}

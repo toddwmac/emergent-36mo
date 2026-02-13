@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { SourceLink } from "./SourceLink";
 
 export const AnimatedCounter = ({ value, suffix = "", prefix = "", decimals = 0, className = "", duration = 2000 }) => {
   const ref = useRef(null);
@@ -38,7 +39,7 @@ const CountUp = ({ end, decimals, duration, prefix, suffix }) => {
   return <span ref={ref}>{`${prefix}0${suffix}`}</span>;
 };
 
-export const MetricCard = ({ label, value, suffix = "", prefix = "", decimals = 0, sublabel, sourceUrl, sourceLabel, accentColor = "#00FF94", icon: Icon, delay = 0 }) => {
+export const MetricCard = ({ label, value, suffix = "", prefix = "", decimals = 0, sublabel, sourceUrl, sourceLabel, sourceTip, accentColor = "#00FF94", icon: Icon, delay = 0 }) => {
   return (
     <motion.div
       className="glass-card p-6 lg:p-8 group relative overflow-hidden"
@@ -64,15 +65,14 @@ export const MetricCard = ({ label, value, suffix = "", prefix = "", decimals = 
         </div>
         {sublabel && <p className="mt-3 text-sm text-[#475569] font-body">{sublabel}</p>}
         {sourceUrl && (
-          <a
+          <SourceLink
             href={sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-block text-xs font-mono text-[#475569] underline decoration-[#475569]/30 hover:decoration-[#475569]/80 hover:text-[#94A3B8]"
-            data-testid="metric-card-source-link"
+            tip={sourceTip || `View source: ${sourceLabel || "Reference"}`}
+            className="mt-2 inline-block text-xs font-mono text-[#475569] decoration-[#475569]/30 hover:decoration-[#475569]/80 hover:text-[#94A3B8]"
+            testId="metric-card-source-link"
           >
             {sourceLabel || "Source"}
-          </a>
+          </SourceLink>
         )}
       </div>
     </motion.div>

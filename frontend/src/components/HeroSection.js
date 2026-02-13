@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Rocket, TrendingUp, ArrowDown } from "lucide-react";
 import { AnimatedCounter } from "./MetricCard";
+import { SourceLink } from "./SourceLink";
 
 const HeroSection = () => {
   return (
@@ -53,9 +54,10 @@ const HeroSection = () => {
           data-testid="hero-subtitle"
         >
           In the last 36 months, artificial intelligence hasn't just advanced — it has erupted.
-          Models got <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-[#00FF94] font-semibold underline decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" data-testid="hero-link-cost">100x cheaper</a>,{" "}
-          <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener noreferrer" className="text-[#6366F1] font-semibold underline decoration-[#6366F1]/30 hover:decoration-[#6366F1]/80" data-testid="hero-link-params">142x smaller</a>, and{" "}
-          <a href="https://www.swebench.com" target="_blank" rel="noopener noreferrer" className="text-[#A855F7] font-semibold underline decoration-[#A855F7]/30 hover:decoration-[#A855F7]/80" data-testid="hero-link-coding">16x better at coding</a>.
+          Models got{" "}
+          <SourceLink href="https://epoch.ai/data-insights/llm-inference-price-trends" tip="Epoch AI — LLM inference price trends analysis" className="text-[#00FF94] font-semibold decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" testId="hero-link-cost">100x cheaper</SourceLink>,{" "}
+          <SourceLink href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" tip="Stanford HAI AI Index 2025 — Technical performance report" className="text-[#6366F1] font-semibold decoration-[#6366F1]/30 hover:decoration-[#6366F1]/80" testId="hero-link-params">142x smaller</SourceLink>, and{" "}
+          <SourceLink href="https://www.swebench.com" tip="SWE-bench — Software engineering benchmark for real-world coding tasks" className="text-[#A855F7] font-semibold decoration-[#A855F7]/30 hover:decoration-[#A855F7]/80" testId="hero-link-coding">16x better at coding</SourceLink>.
           This is the story of exponential growth — and why your brain was never built to see it coming.
         </motion.p>
 

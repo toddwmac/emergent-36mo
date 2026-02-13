@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { sectionVariants, staggerContainer, staggerItem } from "../hooks/useStoryAnimations";
 import { Users, Zap } from "lucide-react";
+import { SourceLink } from "./SourceLink";
 
 const AdoptionSection = ({ data }) => {
   const adoptionData = data?.adoption_speed?.length ? data.adoption_speed : [
@@ -43,7 +44,8 @@ const AdoptionSection = ({ data }) => {
           <p className="mt-8 text-base sm:text-lg text-[#94A3B8] max-w-2xl leading-relaxed font-body">
             It took the telephone <span className="text-[#F59E0B] font-semibold">75 years</span> to reach 100 million users.
             Netflix needed <span className="text-[#EF4444] font-semibold">10 years</span>.
-            ChatGPT did it in <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener noreferrer" className="text-[#00FF94] font-semibold underline decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" data-testid="link-chatgpt-adoption">2 months</a>.
+            ChatGPT did it in{" "}
+            <SourceLink href="https://hai.stanford.edu/ai-index/2025-ai-index-report" tip="Stanford HAI AI Index 2025 — Technology adoption speed comparison" className="text-[#00FF94] font-semibold decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" testId="link-chatgpt-adoption">2 months</SourceLink>.
             Then it doubled. And doubled again.
           </p>
         </motion.div>
@@ -59,7 +61,7 @@ const AdoptionSection = ({ data }) => {
         >
           <div className="flex items-center gap-3 mb-8">
             <Zap size={20} strokeWidth={1.5} className="text-[#00FF94]" />
-            <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener noreferrer" className="text-lg font-heading font-bold text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-adoption-chart-title">Months to 100 Million Users</a>
+            <SourceLink href="https://hai.stanford.edu/ai-index/2025-ai-index-report" tip="Stanford HAI AI Index 2025 — Comparative technology adoption rates" className="text-lg font-heading font-bold text-[#E2E8F0] decoration-white/20 hover:decoration-white/60" testId="link-adoption-chart-title">Months to 100 Million Users</SourceLink>
           </div>
 
           <div className="space-y-5">
