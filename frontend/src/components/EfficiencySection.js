@@ -54,9 +54,14 @@ const EfficiencySection = ({ data }) => {
             <span className="text-[#A855F7]">With Impossibly Less</span>
           </h2>
           <p className="mt-8 text-base sm:text-lg text-[#94A3B8] max-w-2xl leading-relaxed font-body">
-            In 2022, reaching 60% accuracy on MMLU required <span className="text-[#E2E8F0] font-semibold">540 billion parameters</span> (Google's PaLM).
+            In 2022, reaching 60% accuracy on{" "}
+            <a href="https://llm-stats.com/benchmarks/mmlu" target="_blank" rel="noopener noreferrer" className="text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-mmlu-efficiency">MMLU</a>
+            {" "}required <span className="text-[#E2E8F0] font-semibold">540 billion parameters</span> (Google's PaLM).
             By mid-2024, models with just <span className="text-[#00FF94] font-semibold">3.8 billion parameters</span> matched it.
-            That's a <span className="text-[#00FF94] font-bold">142x reduction</span> in model size. Simultaneously, the cost of running these models has collapsed.
+            That's a <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener noreferrer" className="text-[#00FF94] font-bold underline decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" data-testid="link-param-reduction">142x reduction</a> in model size.
+            Simultaneously, the{" "}
+            <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-[#94A3B8] underline decoration-[#94A3B8]/30 hover:decoration-[#94A3B8]/80" data-testid="link-cost-intro">cost of running these models</a>
+            {" "}has collapsed.
           </p>
         </motion.div>
 
@@ -71,7 +76,7 @@ const EfficiencySection = ({ data }) => {
         >
           <h3 className="text-lg font-heading font-bold text-[#E2E8F0] mb-8 flex items-center gap-3">
             <Cpu size={20} strokeWidth={1.5} className="text-[#00FF94]" />
-            Parameters Needed for 60% MMLU Accuracy
+            <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 hover:decoration-white/60" data-testid="link-param-chart-source">Parameters Needed for 60% MMLU Accuracy</a>
           </h3>
           <div className="flex flex-col gap-6">
             {/* 2022 bar */}
@@ -122,8 +127,8 @@ const EfficiencySection = ({ data }) => {
         >
           <div className="flex items-center gap-3 mb-6">
             <DollarSign size={20} strokeWidth={1.5} className="text-[#00FF94]" />
-            <h3 className="text-lg font-heading font-bold text-[#E2E8F0]">Cost Per Million Tokens</h3>
-            <span className="text-xs font-mono text-[#475569]">GPT-4 equivalent quality</span>
+            <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-lg font-heading font-bold text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-cost-chart">Cost Per Million Tokens</a>
+            <a href="https://introl.com/blog/inference-unit-economics-true-cost-per-million-tokens-guide" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-[#475569] underline decoration-[#475569]/30 hover:decoration-[#475569]/80" data-testid="link-cost-introl">GPT-4 equiv. — Introl</a>
           </div>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={priceChartData}>
@@ -143,8 +148,9 @@ const EfficiencySection = ({ data }) => {
           <p className="mt-4 text-sm text-[#94A3B8] font-body">
             From <span className="text-[#EF4444] font-mono font-bold">$20.00</span> per million tokens to{" "}
             <span className="text-[#00FF94] font-mono font-bold">$0.20</span> — a{" "}
-            <span className="text-[#00FF94] font-semibold">100x price collapse</span> in just two years. AI inference costs are falling
-            faster than Moore's Law ever predicted for transistors.
+            <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-[#00FF94] font-semibold underline decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" data-testid="link-100x-collapse">100x price collapse</a> in just two years. AI inference costs are falling
+            faster than Moore's Law ever predicted for transistors.{" "}
+            <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-[#475569] underline decoration-[#475569]/30 hover:decoration-[#475569]/80 font-mono text-xs" data-testid="link-epoch-source">Source: Epoch AI</a>
           </p>
         </motion.div>
 
@@ -155,6 +161,8 @@ const EfficiencySection = ({ data }) => {
             value={142}
             suffix="x"
             sublabel="540B to 3.8B parameters"
+            sourceUrl="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance"
+            sourceLabel="Stanford HAI"
             accentColor="#00FF94"
             icon={Cpu}
             delay={0}
@@ -164,6 +172,8 @@ const EfficiencySection = ({ data }) => {
             value={100}
             suffix="x"
             sublabel="$20 to $0.20 per 1M tokens"
+            sourceUrl="https://epoch.ai/data-insights/llm-inference-price-trends"
+            sourceLabel="Epoch AI"
             accentColor="#A855F7"
             icon={DollarSign}
             delay={0.1}
@@ -173,6 +183,8 @@ const EfficiencySection = ({ data }) => {
             value={36}
             suffix="x"
             sublabel="3 min to 5 sec per image"
+            sourceUrl="https://benchmarks.ul.com/procyon/ai-image-generation-benchmark"
+            sourceLabel="Procyon AI"
             accentColor="#6366F1"
             icon={Timer}
             delay={0.2}

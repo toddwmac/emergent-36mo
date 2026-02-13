@@ -55,9 +55,12 @@ const CapabilitySection = ({ data }) => {
             <span className="text-[#00FF94]">Every Single Day</span>
           </h2>
           <p className="mt-8 text-base sm:text-lg text-[#94A3B8] max-w-2xl leading-relaxed font-body">
-            Frontier AI models have been climbing the MMLU benchmark — a massive test spanning 57 academic subjects —
+            Frontier AI models have been climbing the{" "}
+            <a href="https://llm-stats.com/benchmarks/mmlu" target="_blank" rel="noopener noreferrer" className="text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-mmlu-intro">MMLU benchmark</a>
+            {" "}— a massive test spanning 57 academic subjects —
             at a pace that shocks even researchers. Meanwhile, coding ability went from near-zero to solving 7 out of 10
-            real-world software engineering tasks.
+            real-world{" "}
+            <a href="https://www.swebench.com" target="_blank" rel="noopener noreferrer" className="text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-swebench-intro">software engineering tasks</a>.
           </p>
         </motion.div>
 
@@ -72,8 +75,8 @@ const CapabilitySection = ({ data }) => {
         >
           <div className="flex items-center gap-3 mb-6">
             <Brain size={20} strokeWidth={1.5} className="text-[#6366F1]" />
-            <h3 className="text-lg font-heading font-bold text-[#E2E8F0]">MMLU Benchmark Accuracy</h3>
-            <span className="text-xs font-mono text-[#475569]">57 academic subjects</span>
+            <a href="https://llm-stats.com/benchmarks/mmlu" target="_blank" rel="noopener noreferrer" className="text-lg font-heading font-bold text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-mmlu-chart">MMLU Benchmark Accuracy</a>
+            <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-[#475569] underline decoration-[#475569]/30 hover:decoration-[#475569]/80" data-testid="link-hai-mmlu">57 academic subjects — Stanford HAI</a>
           </div>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={mmluChartData} barCategoryGap="30%">
@@ -101,8 +104,8 @@ const CapabilitySection = ({ data }) => {
         >
           <div className="flex items-center gap-3 mb-6">
             <Code size={20} strokeWidth={1.5} className="text-[#A855F7]" />
-            <h3 className="text-lg font-heading font-bold text-[#E2E8F0]">SWE-bench: Real-World Coding Tasks Solved</h3>
-            <span className="text-xs font-mono text-[#475569]">OpenAI o3</span>
+            <a href="https://www.swebench.com" target="_blank" rel="noopener noreferrer" className="text-lg font-heading font-bold text-[#E2E8F0] underline decoration-white/20 hover:decoration-white/60" data-testid="link-swebench-chart">SWE-bench: Real-World Coding Tasks Solved</a>
+            <a href="https://www.interconnects.ai/p/openais-o3-the-2024-finale-of-ai" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-[#475569] underline decoration-[#475569]/30 hover:decoration-[#475569]/80" data-testid="link-o3-source">OpenAI o3 — Interconnects</a>
           </div>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={sweChartData} barCategoryGap="40%">
@@ -118,8 +121,9 @@ const CapabilitySection = ({ data }) => {
           </ResponsiveContainer>
           <p className="mt-4 text-sm text-[#94A3B8] font-body">
             From solving <span className="text-[#475569] font-semibold font-mono">4.4%</span> of tasks to{" "}
-            <span className="text-[#A855F7] font-semibold font-mono">71.7%</span> — a{" "}
-            <span className="text-[#00FF94] font-semibold">16x improvement</span> in under two years.
+            <a href="https://venturebeat.com/ai/openai-confirms-new-frontier-models-o3-and-o3-mini" target="_blank" rel="noopener noreferrer" className="text-[#A855F7] font-semibold font-mono underline decoration-[#A855F7]/30 hover:decoration-[#A855F7]/80" data-testid="link-swebench-result">71.7%</a> — a{" "}
+            <span className="text-[#00FF94] font-semibold">16x improvement</span> in under two years.{" "}
+            <a href="https://www.swebench.com" target="_blank" rel="noopener noreferrer" className="text-[#475569] underline decoration-[#475569]/30 hover:decoration-[#475569]/80 font-mono text-xs" data-testid="link-swebench-source">Source: SWE-bench Verified</a>
           </p>
         </motion.div>
 
@@ -130,6 +134,8 @@ const CapabilitySection = ({ data }) => {
             value={90}
             suffix="%"
             sublabel="Frontier model, Jan 2025"
+            sourceUrl="https://llm-stats.com/benchmarks/mmlu"
+            sourceLabel="MMLU Leaderboard"
             accentColor="#6366F1"
             icon={Brain}
             delay={0}
@@ -139,6 +145,8 @@ const CapabilitySection = ({ data }) => {
             value={71.7}
             suffix="%"
             sublabel="SWE-bench Verified, Dec 2024"
+            sourceUrl="https://www.swebench.com"
+            sourceLabel="SWE-bench"
             accentColor="#A855F7"
             icon={Code}
             delay={0.15}

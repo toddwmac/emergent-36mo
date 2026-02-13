@@ -53,9 +53,9 @@ const HeroSection = () => {
           data-testid="hero-subtitle"
         >
           In the last 36 months, artificial intelligence hasn't just advanced — it has erupted.
-          Models got <span className="text-[#00FF94] font-semibold">100x cheaper</span>,{" "}
-          <span className="text-[#6366F1] font-semibold">142x smaller</span>, and{" "}
-          <span className="text-[#A855F7] font-semibold">16x better at coding</span>.
+          Models got <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener noreferrer" className="text-[#00FF94] font-semibold underline decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" data-testid="hero-link-cost">100x cheaper</a>,{" "}
+          <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener noreferrer" className="text-[#6366F1] font-semibold underline decoration-[#6366F1]/30 hover:decoration-[#6366F1]/80" data-testid="hero-link-params">142x smaller</a>, and{" "}
+          <a href="https://www.swebench.com" target="_blank" rel="noopener noreferrer" className="text-[#A855F7] font-semibold underline decoration-[#A855F7]/30 hover:decoration-[#A855F7]/80" data-testid="hero-link-coding">16x better at coding</a>.
           This is the story of exponential growth — and why your brain was never built to see it coming.
         </motion.p>
 
