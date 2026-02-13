@@ -1,0 +1,173 @@
+{
+  "project_name": "AI Exponential Growth Storytelling",
+  "design_philosophy": {
+    "theme": "Cosmic Data Luxury",
+    "emotional_tone": "Awe-inspiring, Kinetic, Precise, Infinite",
+    "core_principles": [
+      "The Vertical Wall: Visualize exponentiality as a physical barrier being scaled.",
+      "Speed of Light: Use motion blur and fast transitions to convey speed.",
+      "Deep Space: Use negative space (void) to make data points glow like stars.",
+      "Contrast is King: Neon on Void Black. No mid-tones."
+    ]
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Syne, sans-serif",
+      "weights": ["700", "800"],
+      "usage": "Hero titles, Section headers, Big Data numbers",
+      "import": "https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&display=swap"
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["300", "400", "600"],
+      "usage": "Narrative text, chart labels, captions",
+      "import": "https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&display=swap"
+    },
+    "mono": {
+      "font_family": "JetBrains Mono, monospace",
+      "weights": ["400"],
+      "usage": "Data values, code snippets, technical metrics",
+      "import": "https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#030014",
+      "secondary": "#0A0A0A",
+      "card": "rgba(10, 10, 10, 0.6)"
+    },
+    "text": {
+      "primary": "#E2E8F0",
+      "secondary": "#94A3B8",
+      "muted": "#475569"
+    },
+    "accents": {
+      "primary": "#00FF94",
+      "secondary": "#6366F1",
+      "tertiary": "#A855F7",
+      "highlight": "#FF3B30",
+      "growth_positive": "#22C55E",
+      "growth_negative": "#EF4444"
+    },
+    "gradients": {
+      "hero_glow": "radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, rgba(3, 0, 20, 0) 70%)",
+      "beam_trace": "linear-gradient(90deg, transparent, #00FF94, transparent)"
+    }
+  },
+  "layout_strategy": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "grid_system": "Bento Grid Mode A (Tetris) for narrative sections",
+    "spacing": {
+      "section_gap": "py-32",
+      "element_gap": "gap-8"
+    },
+    "z_index": {
+      "background": "-10",
+      "content": "10",
+      "overlay": "50",
+      "navigation": "100"
+    }
+  },
+  "components": {
+    "Button": {
+      "style": "Neon Outline or Solid Glow",
+      "classes": "rounded-full px-8 py-6 text-sm font-bold tracking-widest uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,148,0.5)] hover:scale-105 active:scale-95 border border-white/10 hover:border-[#00FF94] hover:text-[#00FF94] bg-transparent backdrop-blur-sm"
+    },
+    "Card": {
+      "style": "Glassmorphism Dark",
+      "classes": "bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl hover:border-[#6366F1]/50 transition-colors duration-500 overflow-hidden relative group"
+    },
+    "ChartTooltip": {
+      "style": "Tech HUD",
+      "classes": "bg-[#030014]/90 border border-[#00FF94]/30 rounded-lg p-3 shadow-[0_0_15px_rgba(0,255,148,0.2)] text-xs font-mono"
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Use a subtle noise overlay (opacity 0.03) fixed on top of everything to prevent banding.",
+    "glows": "Use colored shadows (shadow-cyan-500/50) sparingly on key metrics.",
+    "tracing_beam": "Use framer-motion to animate borders of cards on scroll.",
+    "parallax": "Parallax key images (Rocket, Servers) against the scrolling text."
+  },
+  "motion": {
+    "library": "framer-motion",
+    "scrolling": "lenis (smooth scroll is MANDATORY)",
+    "entrance": {
+      "initial": { "opacity": 0, "y": 50 },
+      "whileInView": { "opacity": 1, "y": 0 },
+      "viewport": { "once": true, "margin": "-100px" },
+      "transition": { "duration": 0.8, "ease": [0.16, 1, 0.3, 1] }
+    },
+    "text_reveal": "Staggered character or word reveal for headlines."
+  },
+  "assets": {
+    "images": [
+      {
+        "category": "Hero",
+        "url": "https://images.unsplash.com/photo-1759808418292-f65b69f3ca48?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwyfHxyb2NrZXQlMjBsYXVuY2glMjBuaWdodCUyMHNwYWNlfGVufDB8fHx8MTc3MTAxOTY4Mnww&ixlib=rb-4.1.0&q=85",
+        "alt": "Rocket launch trail in night sky representing exponential growth"
+      },
+      {
+        "category": "Neural Network",
+        "url": "https://images.unsplash.com/photo-1647356191320-d7a1f80ca777?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMG5ldXJhbCUyMG5ldHdvcmslMjBnbG93aW5nJTIwZGF0YXxlbnwwfHx8fDE3NzEwMTk2ODN8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Abstract purple glowing neural network data visualization"
+      },
+      {
+        "category": "History",
+        "url": "https://images.unsplash.com/photo-1744126175546-d7c5366e94f9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwzfHx2aW50YWdlJTIwcHJpbnRpbmclMjBwcmVzcyUyMG1hY2hpbmV8ZW58MHx8fHwxNzcxMDE5NjgzfDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Vintage printing press machine for historical comparison"
+      },
+      {
+        "category": "Efficiency",
+        "url": "https://images.unsplash.com/photo-1680992045563-2ab442f3feee?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHw0fHxmdXR1cmlzdGljJTIwc2VydmVyJTIwcm9vbSUyMG5lb24lMjBsaWdodHN8ZW58MHx8fHwxNzcxMDE5Njg0fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Futuristic server room with green neon lights"
+      }
+    ],
+    "icons": "lucide-react (use thinly stroked icons, stroke-width=1.5)"
+  },
+  "data_points": {
+    "adoption": [
+      { "name": "ChatGPT", "months": 2, "color": "#00FF94" },
+      { "name": "TikTok", "months": 9, "color": "#A855F7" },
+      { "name": "Instagram", "months": 30, "color": "#3B82F6" },
+      { "name": "Netflix", "months": 42, "color": "#EF4444" }
+    ],
+    "mmlu_growth": [
+      { "year": "2022", "score": 43.9, "model": "GPT-3" },
+      { "year": "2023", "score": 86.4, "model": "GPT-4" },
+      { "year": "2025", "score": 91.4, "model": "GPT-5 (Proj)" }
+    ],
+    "cost_reduction": [
+      { "year": "2022", "cost": 20.00, "label": "GPT-3" },
+      { "year": "2023", "cost": 1.50, "label": "GPT-3.5-Turbo" },
+      { "year": "2025", "cost": 0.15, "label": "GPT-4o-Mini" }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install 'lenis' for smooth scrolling immediately.",
+    "Install 'recharts' for data viz.",
+    "Use 'framer-motion' for all entrances.",
+    "Do NOT use standard Shadcn cards. Custom build using the Glassmorphism Dark style defined above.",
+    "Implement the 'Adoption Speed' chart as a horizontal race bar chart.",
+    "Implement 'Cost Reduction' as a shrinking circle or bar visualization.",
+    "Ensure text contrast is APCA compliant against the dark background.",
+    "Use the 'Syne' font for all numbers > 32px.",
+    "MANDATORY: Add a 'noise' texture overlay to the entire body to avoid banding on dark gradients."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠 for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Subtle grain textures, noise overlays, custom cursors: separates good from extraordinary.",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use sonner for toasts"
+  ]
+}
