@@ -9,7 +9,7 @@ export const SourceLink = ({ href, tip, children, className = "", testId }) => {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`underline ${className}`}
+            className={`underline decoration-1 underline-offset-2 ${className}`}
             data-testid={testId || "source-link"}
           >
             {children}

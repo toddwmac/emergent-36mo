@@ -23,7 +23,6 @@ const CountUp = ({ end, decimals, duration, prefix, suffix }) => {
     const progress = Math.min(elapsed / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 4);
     const current = eased * end;
-
     if (ref.current) {
       ref.current.textContent = `${prefix}${current.toFixed(decimals)}${suffix}`;
     }
@@ -49,13 +48,10 @@ export const MetricCard = ({ label, value, suffix = "", prefix = "", decimals = 
       transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
       data-testid="metric-card"
     >
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-        style={{ background: `radial-gradient(circle at 50% 50%, ${accentColor}08, transparent 70%)` }} />
-
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ background: `radial-gradient(circle at 50% 50%, ${accentColor}08, transparent 70%)` }} />
       <div className="relative z-10">
         {Icon && (
-          <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg"
-            style={{ background: `${accentColor}15`, color: accentColor }}>
+          <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg" style={{ background: `${accentColor}15`, color: accentColor }}>
             <Icon size={20} strokeWidth={1.5} />
           </div>
         )}
@@ -68,7 +64,7 @@ export const MetricCard = ({ label, value, suffix = "", prefix = "", decimals = 
           <SourceLink
             href={sourceUrl}
             tip={sourceTip || `View source: ${sourceLabel || "Reference"}`}
-            className="mt-2 inline-block text-xs font-mono text-[#475569] decoration-[#475569]/30 hover:decoration-[#475569]/80 hover:text-[#94A3B8]"
+            className="mt-2 inline-block text-xs font-mono text-[#94A3B8] decoration-[#94A3B8]/60 hover:decoration-[#94A3B8] hover:text-[#E2E8F0]"
             testId="metric-card-source-link"
           >
             {sourceLabel || "Source"}

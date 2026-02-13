@@ -6,7 +6,6 @@ import { SourceLink } from "./SourceLink";
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden hero-glow" data-testid="hero-section">
-      {/* Background image with parallax */}
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1759808418292-f65b69f3ca48?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwyfHxyb2NrZXQlMjBsYXVuY2glMjBuaWdodCUyMHNwYWNlfGVufDB8fHx8MTc3MTAxOTY4Mnww&ixlib=rb-4.1.0&q=85"
@@ -17,7 +16,6 @@ const HeroSection = () => {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32">
-        {/* Top label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -30,7 +28,6 @@ const HeroSection = () => {
           </span>
         </motion.div>
 
-        {/* Main headline */}
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -45,7 +42,6 @@ const HeroSection = () => {
           </span>
         </motion.h1>
 
-        {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -55,13 +51,12 @@ const HeroSection = () => {
         >
           In the last 36 months, artificial intelligence hasn't just advanced — it has erupted.
           Models got{" "}
-          <SourceLink href="https://epoch.ai/data-insights/llm-inference-price-trends" tip="Epoch AI — LLM inference price trends analysis" className="text-[#00FF94] font-semibold decoration-[#00FF94]/30 hover:decoration-[#00FF94]/80" testId="hero-link-cost">100x cheaper</SourceLink>,{" "}
-          <SourceLink href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" tip="Stanford HAI AI Index 2025 — Technical performance report" className="text-[#6366F1] font-semibold decoration-[#6366F1]/30 hover:decoration-[#6366F1]/80" testId="hero-link-params">142x smaller</SourceLink>, and{" "}
-          <SourceLink href="https://www.swebench.com" tip="SWE-bench — Software engineering benchmark for real-world coding tasks" className="text-[#A855F7] font-semibold decoration-[#A855F7]/30 hover:decoration-[#A855F7]/80" testId="hero-link-coding">16x better at coding</SourceLink>.
+          <SourceLink href="https://epoch.ai/data-insights/llm-inference-price-trends" tip="Epoch AI — LLM inference price trends analysis" className="text-[#00FF94] font-semibold decoration-[#00FF94]/70 hover:decoration-[#00FF94]" testId="hero-link-cost">100x cheaper</SourceLink>,{" "}
+          <SourceLink href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" tip="Stanford HAI AI Index 2025 — Technical performance report" className="text-[#6366F1] font-semibold decoration-[#6366F1]/70 hover:decoration-[#6366F1]" testId="hero-link-params">142x smaller</SourceLink>, and{" "}
+          <SourceLink href="https://www.swebench.com" tip="SWE-bench — Software engineering benchmark for real-world coding tasks" className="text-[#A855F7] font-semibold decoration-[#A855F7]/70 hover:decoration-[#A855F7]" testId="hero-link-coding">16x better at coding</SourceLink>.
           This is the story of exponential growth — and why your brain was never built to see it coming.
         </motion.p>
 
-        {/* Hero metrics row */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -92,7 +87,6 @@ const HeroSection = () => {
           </div>
         </motion.div>
 
-        {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
