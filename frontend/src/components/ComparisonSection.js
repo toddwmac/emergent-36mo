@@ -24,13 +24,13 @@ const ComparisonSection = ({ data }) => {
   return (
     <section className="relative py-32 overflow-hidden section-gradient-1" data-testid="comparison-section">
       {/* Background image */}
-      <div className="absolute left-0 top-0 w-1/2 h-full z-0 hidden lg:block">
+      <div className="absolute left-0 top-0 w-1/3 h-full z-0 hidden lg:block overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1744126175546-d7c5366e94f9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwzfHx2aW50YWdlJTIwcHJpbnRpbmclMjBwcmVzcyUyMG1hY2hpbmV8ZW58MHx8fHwxNzcxMDE5NjgzfDA&ixlib=rb-4.1.0&q=85"
           alt="Vintage printing press"
-          className="w-full h-full object-cover opacity-8"
+          className="w-full h-full object-cover opacity-[0.06]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#030014]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#030014]/50 to-[#030014]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
